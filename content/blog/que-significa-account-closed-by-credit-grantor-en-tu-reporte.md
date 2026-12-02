@@ -1,6 +1,6 @@
 ---
 title: "Qué significa Account Closed by Credit Grantor en tu reporte"
-metaTitle: "Account Closed by Credit Grantor: Qué Significa y Cómo Actuar"
+metaTitle: "Account Closed by Credit Grantor: Qué Significa"
 description: "Descubre qué significa la nota Account Closed by Credit Grantor en tu reporte de crédito en EE.UU., cómo afecta tu utilización FICO y cómo responder."
 date: 2026-11-28
 author: "Equipo Mi Crédito 786"

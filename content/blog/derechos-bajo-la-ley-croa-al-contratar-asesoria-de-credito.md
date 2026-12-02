@@ -1,6 +1,6 @@
 ---
 title: "Tus derechos bajo la ley CROA al contratar asesoría de crédito"
-metaTitle: "Ley CROA en USA: Tus Derechos al Contratar Asesoría de Crédito"
+metaTitle: "Ley CROA en USA: Tus Derechos en Asesoría de Crédito"
 description: "Conoce qué prohíbe la ley federal CROA en EE.UU.: cobros por adelantado ilegales, promesas falsas de score y tu derecho a cancelar en 3 días hábiles."
 date: 2026-11-22
 author: "Equipo Mi Crédito 786"

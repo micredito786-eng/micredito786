@@ -14,13 +14,18 @@ export function organizationSchema() {
     '@type': 'FinancialService',
     '@id': ORGANIZATION_ID,
     name: siteConfig.brand,
+    alternateName: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: absoluteUrl(siteConfig.logo),
+    logo: {
+      '@type': 'ImageObject',
+      url: absoluteUrl(siteConfig.logo),
+    },
     image: absoluteUrl(siteConfig.ogImage),
     description: siteConfig.description,
     telephone: siteConfig.contact.phone,
     email: siteConfig.contact.email,
+    priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
       ...siteConfig.address,
@@ -33,19 +38,34 @@ export function organizationSchema() {
     })),
     areaServed: siteConfig.areaServed.map((code) => ({ '@type': 'Country', name: code })),
     availableLanguage: ['Spanish', 'English'],
+    knowsAbout: [
+      'Fair Credit Reporting Act (FCRA)',
+      'Credit Repair Organizations Act (CROA)',
+      'Fair Debt Collection Practices Act (FDCPA)',
+      'Credit Reports and FICO Scores',
+      'Personal Finance for Latinos in the United States',
+    ],
     sameAs: [...siteConfig.social],
   };
 }
 
-/** Sitio web. Va en todas las páginas vía layout */
+/** Sitio web con SearchAction para buscador interno del blog. Va en todas las páginas vía layout */
 export function websiteSchema() {
   return {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: siteConfig.url,
     name: siteConfig.name,
-    inLanguage: siteConfig.language,
+    inLanguage: 'es-US',
     publisher: { '@id': ORGANIZATION_ID },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${absoluteUrl('/blog')}?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
   };
 }
 
@@ -64,9 +84,33 @@ export function webPageSchema({ title, description, path }: WebPageSchemaOptions
     url,
     name: title,
     description,
-    inLanguage: siteConfig.language,
+    inLanguage: 'es-US',
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': ORGANIZATION_ID },
+  };
+}
+
+type VideoObjectSchemaOptions = {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  embedUrl: string;
+  contentUrl: string;
+};
+
+/** Video incrustado principal (ej. video explicativo en Hero) */
+export function videoObjectSchema(video: VideoObjectSchemaOptions) {
+  return {
+    '@type': 'VideoObject',
+    name: video.name,
+    description: video.description,
+    thumbnailUrl: [video.thumbnailUrl],
+    uploadDate: video.uploadDate,
+    embedUrl: video.embedUrl,
+    contentUrl: video.contentUrl,
+    inLanguage: 'es-US',
+    publisher: { '@id': ORGANIZATION_ID },
   };
 }
 
@@ -91,18 +135,35 @@ export function blogPostingSchema(post: BlogPostingSchemaOptions) {
   return {
     '@type': 'BlogPosting',
     '@id': `${url}/#article`,
-    mainEntityOfPage: url,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+    },
     url,
     headline: post.title,
     description: post.description,
-    image: absoluteUrl(post.image),
+    image: {
+      '@type': 'ImageObject',
+      url: absoluteUrl(post.image),
+      width: 1200,
+      height: 630,
+    },
     datePublished: post.datePublished,
     dateModified: post.dateModified,
-    inLanguage: siteConfig.language,
+    inLanguage: 'es-US',
     articleSection: post.category,
     keywords: post.keywords.join(', '),
     ...(post.wordCount && { wordCount: post.wordCount }),
-    author: { '@type': 'Organization', name: post.author, url: siteConfig.url },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '.blog-prose > p:first-of-type'],
+    },
+    author: {
+      '@type': 'Organization',
+      name: post.author,
+      url: siteConfig.url,
+      '@id': ORGANIZATION_ID,
+    },
     publisher: { '@id': ORGANIZATION_ID },
     isPartOf: { '@id': `${absoluteUrl('/blog')}/#blog` },
   };
@@ -124,16 +185,48 @@ export function blogSchema({ title, description, path, posts }: BlogSchemaOption
     url,
     name: title,
     description,
-    inLanguage: siteConfig.language,
+    inLanguage: 'es-US',
     isPartOf: { '@id': WEBSITE_ID },
     publisher: { '@id': ORGANIZATION_ID },
-    blogPost: posts.map((post) => ({
+    blogPost: posts.slice(0, 30).map((post) => ({
       '@type': 'BlogPosting',
       '@id': `${absoluteUrl(post.path)}/#article`,
       headline: post.title,
       url: absoluteUrl(post.path),
       datePublished: post.datePublished,
     })),
+  };
+}
+
+type CollectionPageSchemaOptions = {
+  title: string;
+  description: string;
+  path: string;
+  posts: { title: string; path: string; image: string; datePublished: string }[];
+};
+
+/** Página pilar de categoría (Topic Cluster Hub) en /blog/categoria/[slug] */
+export function collectionPageSchema({ title, description, path, posts }: CollectionPageSchemaOptions) {
+  const url = absoluteUrl(path);
+  return {
+    '@type': 'CollectionPage',
+    '@id': `${url}/#collection`,
+    url,
+    name: title,
+    description,
+    inLanguage: 'es-US',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORGANIZATION_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: posts.length,
+      itemListElement: posts.map((post, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: absoluteUrl(post.path),
+        name: post.title,
+      })),
+    },
   };
 }
 

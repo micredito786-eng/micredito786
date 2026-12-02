@@ -1,13 +1,20 @@
 'use client';
 
+import { useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Container, Button, Badge } from '@/components/ui';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
+
+const YOUTUBE_VIDEO_ID = 'KWWveoowCO0';
+const YOUTUBE_VIDEO_TITLE = 'Cómo empezar a reparar tu crédito en USA - Mi Crédito 786';
 
 export function HeroSection() {
+  const [playVideo, setPlayVideo] = useState(false);
+
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Video de fondo placeholder - se puede reemplazar por un video real */}
+      {/* Fondo degradado */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-linear-to-br from-primary/95 via-primary/90 to-accent-blue/95" />
         {/* Patrón decorativo */}
@@ -41,22 +48,43 @@ export function HeroSection() {
             <span className="text-secondary">Mal Crédito</span>?
           </motion.h1>
 
-          {/* Video de YouTube */}
+          {/* Video de YouTube con Facade (mejora drástica de LCP / Core Web Vitals) */}
           <motion.div
             className="max-w-3xl mx-auto mb-6"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <div className="relative w-full overflow-hidden rounded-xl shadow-2xl" style={{ paddingTop: '56.25%' }}>
-              <iframe
-                className="absolute inset-0 w-full h-full"
-                src="https://www.youtube.com/embed/KWWveoowCO0"
-                title="Video"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
+            <div className="relative w-full overflow-hidden rounded-xl shadow-2xl bg-slate-950" style={{ paddingTop: '56.25%' }}>
+              {playVideo ? (
+                <iframe
+                  className="absolute inset-0 w-full h-full"
+                  src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&rel=0`}
+                  title={YOUTUBE_VIDEO_TITLE}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPlayVideo(true)}
+                  aria-label={`Reproducir video: ${YOUTUBE_VIDEO_TITLE}`}
+                  className="group absolute inset-0 w-full h-full cursor-pointer text-left"
+                >
+                  <Image
+                    src={`https://i.ytimg.com/vi/${YOUTUBE_VIDEO_ID}/hqdefault.jpg`}
+                    alt={YOUTUBE_VIDEO_TITLE}
+                    fill
+                    priority
+                    sizes="(min-width: 768px) 768px, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-primary/30 transition-colors group-hover:bg-primary/20" />
+                  <span className="absolute left-1/2 top-1/2 flex h-18 w-18 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-secondary text-white shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
+                    <Play className="ml-1 h-8 w-8 fill-current sm:h-9 sm:w-9" aria-hidden="true" />
+                  </span>
+                </button>
+              )}
             </div>
           </motion.div>
 

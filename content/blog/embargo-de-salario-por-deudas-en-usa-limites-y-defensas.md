@@ -1,6 +1,6 @@
 ---
 title: "Embargo de salario por deudas en USA: límites y defensas"
-metaTitle: "Embargo de Salario en USA (Wage Garnishment): Límites Legales"
+metaTitle: "Embargo de Salario en USA (Wage Garnishment): Límites"
 description: "Conoce cuándo pueden embargar tu sueldo en Estados Unidos, los límites federales de la ley CCPA, estados con mayor protección y cómo defender tus ingresos."
 date: 2026-11-24
 author: "Equipo Mi Crédito 786"

@@ -1,6 +1,6 @@
 ---
 title: "Estrategia 90/10 para crear historial a plazos sin intereses altos"
-metaTitle: "Estrategia 90/10 de Crédito: Historial a Plazos sin Intereses"
+metaTitle: "Estrategia 90/10 de Crédito: Historial a Plazos"
 description: "Conoce la estrategia 90/10 en préstamos con garantía compartida para diversificar tu perfil crediticio y sumar historial a plazos sin pagar de más."
 date: 2026-10-27
 author: "Equipo Mi Crédito 786"

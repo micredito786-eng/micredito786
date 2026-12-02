@@ -1,8 +1,10 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import Link from 'next/link';
 import { Search } from 'lucide-react';
 import type { PostSummary } from '@/lib/blog/posts';
+import { getCategoryPath } from '@/lib/blog/categories';
 import { cn } from '@/lib/utils';
 import { PostCard } from './PostCard';
 
@@ -29,6 +31,13 @@ export function BlogIndex({ posts, categories, intro }: BlogIndexProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(ALL);
   const [visible, setVisible] = useState(PAGE_SIZE);
+
+  // Soporta URL de búsqueda (?q=...) declarada en WebSite SearchAction schema
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get('q');
+    if (initialQuery) setQuery(initialQuery);
+  }, []);
 
   const isFiltering = query.trim() !== '' || category !== ALL;
 
@@ -78,33 +87,47 @@ export function BlogIndex({ posts, categories, intro }: BlogIndexProps) {
       </header>
 
       {categories.length > 1 && (
-        <div
-          role="group"
-          aria-label="Filtrar por categoría"
-          className="-mx-4 mb-10 flex gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
-        >
-          {[ALL, ...categories].map((name) => {
-            const active = category === name;
-            return (
-              <button
+        <div className="mb-10 space-y-3">
+          <div
+            role="group"
+            aria-label="Filtrar por categoría"
+            className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
+          >
+            {[ALL, ...categories].map((name) => {
+              const active = category === name;
+              return (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setCategory(name);
+                    setVisible(PAGE_SIZE);
+                  }}
+                  className={cn(
+                    'h-11 shrink-0 rounded-full border-[1.5px] px-5 text-sm transition-colors',
+                    active
+                      ? 'border-primary bg-primary font-bold text-white'
+                      : 'border-[#D5D1C4] bg-white font-semibold text-ink hover:border-primary hover:text-primary'
+                  )}
+                >
+                  {name}
+                </button>
+              );
+            })}
+          </div>
+          <nav aria-label="Explorar páginas de categoría" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted">
+            <span className="font-semibold text-ink">Explorar hubs:</span>
+            {categories.map((name) => (
+              <Link
                 key={name}
-                type="button"
-                aria-pressed={active}
-                onClick={() => {
-                  setCategory(name);
-                  setVisible(PAGE_SIZE);
-                }}
-                className={cn(
-                  'h-11 shrink-0 rounded-full border-[1.5px] px-5 text-sm transition-colors',
-                  active
-                    ? 'border-primary bg-primary font-bold text-white'
-                    : 'border-[#D5D1C4] bg-white font-semibold text-ink hover:border-primary hover:text-primary'
-                )}
+                href={getCategoryPath(name)}
+                className="underline decoration-line underline-offset-2 transition-colors hover:text-primary hover:decoration-primary"
               >
                 {name}
-              </button>
-            );
-          })}
+              </Link>
+            ))}
+          </nav>
         </div>
       )}
 

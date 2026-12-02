@@ -42,6 +42,7 @@ export type PostSummary = {
   startHere?: number;
   draft: boolean;
   readingTime: number;
+  wordCount: number;
 };
 
 export type Post = PostSummary & {
@@ -141,6 +142,7 @@ function parseFile(file: string) {
     startHere,
     draft: data.draft === true,
     readingTime: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+    wordCount: words,
   };
 
   return { summary, content };
@@ -218,4 +220,9 @@ export function getCategories(): string[] {
   const counts = new Map<string, number>();
   for (const post of getAllPosts()) counts.set(post.category, (counts.get(post.category) ?? 0) + 1);
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+}
+
+/** Artículos filtrados por nombre exacto de categoría */
+export function getPostsByCategory(categoryName: string): PostSummary[] {
+  return getAllPosts().filter((post) => post.category === categoryName);
 }

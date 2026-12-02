@@ -23,15 +23,15 @@ interface HeaderProps {
 }
 
 export function Header({ variant = 'transparent' }: HeaderProps) {
-  const [hasScrolled, setIsScrolled] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
   const isScrolled = variant === 'solid' || hasScrolled;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setHasScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -96,6 +96,9 @@ export function Header({ variant = 'transparent' }: HeaderProps) {
 
           {/* Mobile menu button */}
           <button
+            type="button"
+            aria-label={isMobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+            aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className={`lg:hidden p-2 rounded-lg transition-colors ${
               isScrolled ? 'text-foreground' : 'text-white'

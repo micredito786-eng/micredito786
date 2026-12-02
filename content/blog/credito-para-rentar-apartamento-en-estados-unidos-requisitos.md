@@ -1,6 +1,6 @@
 ---
 title: "Qué crédito necesitas para rentar un apartamento en EE.UU."
-metaTitle: "Crédito para Rentar Apartamento en USA: Requisitos y Opciones"
+metaTitle: "Crédito para Rentar Apartamento en USA: Requisitos"
 description: "Conoce qué puntaje de crédito piden los propietarios en EE.UU. para rentar un apartamento, qué revisan en tu historial y cómo aprobar con poco crédito."
 date: 2026-11-25
 author: "Equipo Mi Crédito 786"

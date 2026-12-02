@@ -18,7 +18,7 @@ import {
   TableOfContents,
 } from '@/components/blog';
 import { JsonLd } from '@/components/seo';
-import { formatDate, getAdjacentPosts, getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog';
+import { formatDate, getAdjacentPosts, getAllPosts, getCategoryPath, getPostBySlug, getRelatedPosts } from '@/lib/blog';
 import { absoluteUrl, blogPostingSchema, breadcrumbSchema, createMetadata, faqPageSchema } from '@/lib/seo';
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -63,8 +63,10 @@ export default async function BlogPostPage({ params }: PageProps) {
   const related = getRelatedPosts(post);
   const { older, newer } = getAdjacentPosts(post);
   const wasUpdated = post.updated.slice(0, 10) !== post.date.slice(0, 10);
+  const categoryPath = getCategoryPath(post.category);
   const crumbs = [
     { name: 'Blog', path: '/blog' },
+    { name: post.category, path: categoryPath },
     { name: post.title, path: post.path },
   ];
 
@@ -83,6 +85,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               category: post.category,
               keywords: post.keywords.length > 0 ? post.keywords : post.tags,
               image: post.image,
+              wordCount: post.wordCount,
             }),
             breadcrumbSchema(crumbs),
             ...(post.faqsHtml.length > 0
@@ -100,9 +103,12 @@ export default async function BlogPostPage({ params }: PageProps) {
           <article id="articulo">
             <header className="mb-8 max-w-4xl sm:mb-12">
               <div className="mb-5 flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full bg-mint px-3 py-1.5 text-[13px] font-bold text-accent-green">
+                <Link
+                  href={categoryPath}
+                  className="rounded-full bg-mint px-3 py-1.5 text-[13px] font-bold text-accent-green transition-colors hover:bg-primary hover:text-white"
+                >
                   {post.category}
-                </span>
+                </Link>
                 {post.draft && (
                   <span className="rounded-full bg-warning/20 px-3 py-1.5 text-[13px] font-bold text-[#8a5a00]">
                     Borrador

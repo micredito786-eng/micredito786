@@ -91,7 +91,7 @@ export function FooterSection() {
       {/* Footer info */}
       <div className="border-t border-white/10 py-12">
         <Container>
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
             {/* Logo y descripción */}
             <div>
               <Link href="/" className="inline-block mb-4">
@@ -157,6 +157,48 @@ export function FooterSection() {
                 </a>
               </div>
             </div>
+
+            {/* Guías y Categorías del Blog (enlazado interno site-wide para SEO) */}
+            <nav aria-label="Guías de crédito">
+              <h4 className="font-bold mb-4">Guías gratis</h4>
+              <ul className="space-y-2 text-white/70 text-sm">
+                <li>
+                  <Link href="/blog" className="hover:text-white transition-colors">
+                    Blog de crédito
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/categoria/reporte-de-credito" className="hover:text-white transition-colors">
+                    Reporte de crédito
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/categoria/score-de-credito" className="hover:text-white transition-colors">
+                    Score de crédito
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/categoria/derechos-del-consumidor" className="hover:text-white transition-colors">
+                    Derechos del consumidor
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/categoria/finanzas-personales" className="hover:text-white transition-colors">
+                    Finanzas personales
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/como-leer-tu-reporte-de-credito" className="hover:text-white transition-colors">
+                    Cómo leer tu reporte
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/reparacion-de-credito-en-miami" className="hover:text-white transition-colors">
+                    Reparación de crédito en Miami
+                  </Link>
+                </li>
+              </ul>
+            </nav>
 
             {/* Contacto */}
             <div>

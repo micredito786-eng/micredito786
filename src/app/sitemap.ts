@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { getAllPosts } from '@/lib/blog';
+import { getAllCategoryConfigs, getAllPosts, getPostsByCategory } from '@/lib/blog';
 import { absoluteUrl, sitemapPages } from '@/lib/seo';
 
-// Páginas fijas: sitemapPages (src/lib/seo/config.ts). Artículos: content/blog/*.md
+// Páginas fijas: sitemapPages (src/lib/seo/config.ts). Categorías y artículos: content/blog/*.md
 // Se regenera en cada deploy: publicar un .md nuevo en main basta para que aparezca aquí.
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
@@ -10,13 +10,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastPostUpdate = posts.map((post) => post.updated).sort().at(-1);
 
   const pages = sitemapPages.map(({ path, changeFrequency, priority, lastModified }) => {
-    const date = path === '/blog' ? lastPostUpdate : lastModified;
+    // La home (/) y /blog muestran los últimos artículos publicados, por lo que su frescura sigue al último post
+    const date = path === '/blog' || path === '/' ? (lastPostUpdate ?? lastModified) : lastModified;
     return {
       url: absoluteUrl(path),
-      // Sin fecha real no se declara: una fecha de build en cada deploy le resta confianza a Google
       ...(date && { lastModified: new Date(date) }),
-      changeFrequency,
+      changeFrequency: path === '/' ? ('weekly' as const) : changeFrequency,
       priority,
+    };
+  });
+
+  const categories = getAllCategoryConfigs().map((cat) => {
+    const catPosts = getPostsByCategory(cat.name);
+    const catLastUpdate = catPosts.map((p) => p.updated).sort().at(-1) ?? lastPostUpdate;
+    return {
+      url: absoluteUrl(`/blog/categoria/${cat.slug}`),
+      ...(catLastUpdate && { lastModified: new Date(catLastUpdate) }),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
     };
   });
 
@@ -24,9 +35,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(post.path),
     lastModified: new Date(post.updated),
     changeFrequency: 'monthly' as const,
-    priority: 0.6,
+    priority: 0.65,
     images: [absoluteUrl(post.image)],
   }));
 
-  return [...pages, ...articles];
+  return [...pages, ...categories, ...articles];
 }
